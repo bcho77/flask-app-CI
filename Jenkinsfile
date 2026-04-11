@@ -26,6 +26,7 @@ pipeline
             }
         }
         stage('Login into Docker Hub') {
+            agent { label 'docker' } 
             steps {
                 echo 'Logging into Docker Hub...'
                 withCredentials([usernamePassword(
@@ -40,6 +41,7 @@ pipeline
             }
         }
         stage('Push to Registry') {
+            agent { label 'docker' } 
             steps {
                 echo 'Pushing image to Docker Hub...'
                 sh "docker push ${IMAGE_NAME}:${IMAGE_TAG}"
