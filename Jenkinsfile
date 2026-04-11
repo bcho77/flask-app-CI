@@ -19,6 +19,7 @@ pipeline
             }
         }
         stage('Build') {
+            agent { label 'docker' } 
             steps {
                 echo 'Building the image...'
                 sh "docker build -t ${IMAGE_NAME}:${IMAGE_TAG} ."
