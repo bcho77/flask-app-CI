@@ -52,8 +52,8 @@ pipeline
             agent { label 'docker-agent' }
             steps {
                 sh """
-                git clone $GITOPS_REPO flask-app-CD
-                cd flask-app-CD
+                git clone $GITOPS_REPO flask-app-CI
+                cd flask-app-CI
 
                 sed -i 's/tag:.*/tag: "$BUILD_NUMBER"/' /flask-app/values.yaml
 
