@@ -52,13 +52,13 @@ pipeline
             agent { label 'docker-agent' }
             steps {
                 sh """
-                git clone $GITOPS_REPO deploy-repo
-                cd deploy-repo
+                git clone $GITOPS_REPO flask-app-CD
+                cd flask-app-CD
 
-                sed -i 's/tag:.*/tag: "$BUILD_NUMBER"/' helm/flask-chart/values.yaml
+                sed -i 's/tag:.*/tag: "$BUILD_NUMBER"/' /flask-app/values.yaml
 
-                git config user.email "jenkins@devops.com"
-                git config user.name "jenkins"
+                git config user.email "temgvan@gmail.com"
+                git config user.name "bcho77"
 
                 git commit -am "Update image tag to $BUILD_NUMBER"
                 git push
