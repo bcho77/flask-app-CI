@@ -25,18 +25,19 @@ pipeline
                 sh "docker build -t ${IMAGE_NAME}:${IMAGE_TAG} ."
             }
         }
-        stage('Login to Docker Hub'){
-            steps{
-                echo 'Logging into Docker Hub....'
+        stage('Login into Docker Hub') {
+            steps {
+                echo 'Logging into Docker Hub...'
                 withCredentials([usernamePassword(
                     credentialsId: 'docker-hub-credentials',
                     usernameVariable: 'DOCKER_USERNAME',
                     passwordVariable: 'DOCKER_PASSWORD'
                 )]){
-                    sh "echo $DOCKER_PASSWORD | docker login -u $DOCKER_USERNAME --password-stdin "
+                    sh '''
+                        echo $DOCKER_PASSWORD | docker login -u $DOCKER_USERNAME --password-stdin
+                    '''
                 }
             }
-
         }
         stage('Push to Registry') {
             steps {
