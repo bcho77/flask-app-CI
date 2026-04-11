@@ -48,6 +48,24 @@ pipeline
                 
             }
         }
+        stage('Update GitOps Repo') {
+            agent { label 'docker-agent' }
+            steps {
+                sh """
+                git clone $GITOPS_REPO deploy-repo
+                cd deploy-repo
+
+                sed -i 's/tag:.*/tag: "$BUILD_NUMBER"/' helm/flask-chart/values.yaml
+
+                git config user.email "jenkins@devops.com"
+                git config user.name "jenkins"
+
+                git commit -am "Update image tag to $BUILD_NUMBER"
+                git push
+                """
+            }
+        }
+
     }
     post { 
         success { 
