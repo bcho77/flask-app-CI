@@ -16,6 +16,9 @@ Die Architektur basiert auf einer klaren Trennung von Verantwortlichkeiten:
 * https://github.com/bcho77/flask-app-CI
 * **Deployment Repository (GitOps)** → enthält Kubernetes- und Helm-Konfiguration (CD)
 * [Deployment Repository](https://github.com/bcho77/flask-app-CD)
+* **CI/CD pipeline structure**
+* ![CI/CD pipeline](CI-CD-pipeline.JPG)
+  
 
 Diese Trennung entspricht dem **GitOps-Prinzip**, bei dem Git als **Single Source of Truth** dient.
 
