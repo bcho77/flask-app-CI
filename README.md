@@ -13,9 +13,9 @@ Ziel war es, eine moderne, automatisierte Deployment-Architektur umzusetzen, die
 Die Architektur basiert auf einer klaren Trennung von Verantwortlichkeiten:
 
 * **Application Repository** → enthält den Anwendungscode (CI)
-* https://github.com/bcho77/flask-app-CI
+*  [CI Repository](https://github.com/bcho77/flask-app-CI)
 * **Deployment Repository (GitOps)** → enthält Kubernetes- und Helm-Konfiguration (CD)
-* [Deployment Repository](https://github.com/bcho77/flask-app-CD)
+* [CD Repository](https://github.com/bcho77/flask-app-CD)
 * **CI/CD pipeline structure**
   ![CI/CD pipeline](CI-CD-pipeline.JPG)
   
