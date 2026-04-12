@@ -106,7 +106,11 @@ Durch diese Architektur wurde der gesamte Deployment-Prozess:
 * ✅ Git-basiert (GitOps)
 
 Änderungen können schnell und zuverlässig in die Produktionsumgebung ausgerollt werden.
-
+* **ArgoCD result**
+* ![Argocd Dashbord](result_flask_app.JPG)
+---
+* ** Anwendung Result**
+* ![Flask-Anwendung](result-flask-2.JPG)
 ---
 
 ## 📚 Erkenntnisse & Learnings
